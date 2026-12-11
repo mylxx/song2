@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <title>成人学历内部服务平台</title>
+    <style>
+      .site-header {
+        width: 100%;
+        position: relative;
+      }
+      .site-banner {
+        width: 100%;
+        display: block;
+        position: relative;
+        min-height: 90px;
+        background-color: #044ab3;
+      }
+      .site-banner img {
+        width: 100%;
+        display: block;
+        height: auto;
+      }
+      .site-banner-title {
+        position: absolute;
+        top: 50%;
+        left: 40px;
+        transform: translateY(-50%);
+        color: #fff;
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      .site-nav {
+        width: 100%;
+        background: #2c7df6;
+        padding: 0;
+        margin: 0;
+        overflow-x: auto;
+      }
+      .site-nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        height: 40px;
+        padding-left: 20px;
+      }
+      .site-nav li {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+      .site-nav li a {
+        color: #b0c4de;
+        font-size: 14px;
+        text-decoration: none;
+        padding: 0 14px;
+        line-height: 40px;
+        transition: color 0.2s;
+      }
+      .site-nav li a:hover {
+        color: #fff;
+      }
+      .site-nav li a.active {
+        color: #fff;
+        font-weight: 600;
+      }
+      .site-nav li + li::before {
+        content: "|";
+        color: #4a6a8a;
+        font-size: 13px;
+      }
+      @media (max-width: 768px) {
+        .site-banner {
+          min-height: 60px;
+        }
+        .site-banner img {
+          min-height: 60px;
+          object-fit: cover;
+        }
+        .site-banner-title {
+          font-size: 22px;
+          left: 12px;
+          letter-spacing: 1px;
+        }
+        .site-nav {
+          -webkit-overflow-scrolling: touch;
+        }
+        .site-nav ul {
+          padding-left: 8px;
+          min-width: max-content;
+        }
+        .site-nav li a {
+          padding: 0 8px;
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 400px) {
+        .site-banner-title {
+          font-size: 18px;
+          left: 10px;
+        }
+        .site-nav li a {
+          padding: 0 6px;
+          font-size: 11px;
+        }
+      }
+      /* 对齐 material-vue chunk-2a83ea1e（data-v-3479a910 表格区域） */
+      * {
+        box-sizing: border-box;
+      }
+      /* 正文：PingFang SC（PostScript：PingFangSC-Regular）。element-icons.woff 为图标字体，勿用作正文字体。 */
+      /* 勿用 font-size:0 作为根：旧版 H5 内核会使未单独设字号的节点继承 0，出现文字/输入全不可见 */
+      html {
+        min-height: 100%;
+        font-size: 16px;
+        font-family:
+          "PingFang SC",
+          "PingFangSC-Regular",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Helvetica Neue",
+          "Microsoft YaHei",
+          sans-serif;
+        background-color: #fff;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        color: #090909;
+        background: transparent;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      input::-webkit-inner-spin-button,
+      input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      input[type="number"] {
+        appearance: textfield;
+        -moz-appearance: textfield;
+      }
+      input {
+        border: none;
+        outline: none;
+      }
+      .template-parser {
+        margin: 24px 0 0;
+        padding: 14px;
+        border: 1px solid #e3e3e3;
+        border-radius: 8px;
+        background: #fafafa;
+      }
+      .template-parser-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #090909;
+        margin: 0 0 8px;
+      }
+      .template-textarea {
+        width: 100%;
+        min-height: 132px;
+        resize: vertical;
+        border: 1px solid #dcdfe6;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.6;
+        font-family: inherit;
+        color: #303133;
+        background: #fff;
+        -webkit-user-select: text;
+        user-select: text;
+        touch-action: manipulation;
+      }
+      .template-actions {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .template-actions > * + * {
+        margin-left: 10px;
+      }
+      .template-status {
+        font-size: 13px;
+        color: #606266;
+      }
+      .template-status--warn {
+        color: #d97706;
+      }
+      .tt {
+        color: #090909;
+        font-size: 24px;
+        font-weight: 600;
+        margin: 30px 0 0 0;
+      }
+      .table-content-result {
+        position: relative;
+        padding: 30px 0 40px 0;
+      }
+      /* 与表格同宽，避免 .pass-icon 的 right:0 贴到整屏最右侧而“飘出去” */
+      @media (min-width: 1025px) {
+        .table-content-result {
+          max-width: 643px;
+          box-sizing: border-box;
+        }
+      }
+      .table-content-result table {
+        width: 573px;
+        max-width: 100%;
+        table-layout: fixed;
+        border-spacing: 0;
+        border-collapse: collapse;
+      }
+      .table-content-result table td {
+        border: 1px solid #e3e3e3;
+        padding: 10px 5px;
+        font-size: 16px;
+        color: #000;
+        vertical-align: middle;
+      }
+      .text-td {
+        width: 150px;
+        min-width: 150px;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .input-td-r {
+        text-align: center;
+      }
+      .input-td-r > input:not(.quota-input):not(.pre-review-input) {
+        display: block;
+        margin: 0 auto;
+        width: auto;
+        min-width: 4ch;
+        max-width: 100%;
+        font: inherit;
+        font-size: 16px;
+        color: #000;
+        text-align: center;
+        background: transparent;
+        padding: 2px 4px;
+      }
+      .input-td-r.pre-review-cell .pre-review-input {
+        display: block;
+        margin: 0 auto;
+        width: auto;
+        min-width: 4ch;
+        max-width: 100%;
+        font: inherit;
+        font-size: 16px;
+        color: #000;
+        text-align: center;
+        background: transparent;
+        padding: 2px 4px;
+      }
+      .input-td-r.quota-td {
+        text-align: start !important;
+        vertical-align: top;
+        /* 比其它格少留左侧空白，内容整体更靠左；电脑端再左移见下方 transform */
+        padding: 5px 2px 5px 0 !important;
+      }
+      .quota-td {
+        font-size: 16px;
+        color: #000;
+        line-height: 1.4;
+        padding: 5px 2px 5px 0 !important;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+      }
+      /* 两列模拟表格：整行从左侧排满，左列右对齐、右列左对齐 */
+      .quota-td .quota-pair {
+        display: table;
+        table-layout: fixed;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 5px 0;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        -webkit-transform: translateX(-8px);
+        -ms-transform: translateX(-8px);
+        transform: translateX(-8px);
+      }
+      .quota-td .quota-pair:last-of-type {
+        margin-bottom: 0;
+      }
+      .quota-td .quota-pair .quota-td--cell {
+        display: table-cell;
+        vertical-align: middle;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+      }
+      .quota-td .quota-pair .quota-td--name {
+        width: 60%;
+        text-align: right;
+        padding-right: 4px;
+      }
+      .quota-td .quota-pair .quota-td--val {
+        width: 40%;
+        text-align: left;
+        padding-left: 0;
+      }
+      .quota-td .quota-pair .quota-input {
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        font: inherit;
+        font-size: 16px;
+        color: #000;
+        background: transparent;
+        margin: 0;
+        border: 0;
+        padding: 2px 0;
+      }
+      .quota-td .quota-td--name .quota-input {
+        text-align: right;
+      }
+      .quota-td .quota-td--val .quota-input {
+        text-align: left;
+      }
+      .proc-td {
+        text-align: left;
+      }
+      .proc-td--status {
+        text-align: center;
+        padding: 0;
+        background: transparent;
+      }
+      .proc-status-row {
+        padding: 10px 12px;
+      }
+      .proc-status-row + .proc-status-row {
+        border-top: 1px solid #e3e3e3;
+      }
+      .proc-status-input {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        border: none;
+        outline: none;
+        background: transparent;
+        font: inherit;
+        font-size: 16px;
+        color: #000;
+        line-height: 1.5;
+        text-align: center;
+        padding: 0;
+        margin: 0;
+      }
+      .page-body-inner {
+        max-width: 900px;
+        margin: 0;
+        padding: 0 32px 0 48px;
+      }
+      [type="button"],
+      [type="reset"],
+      [type="submit"],
+      button {
+        -webkit-appearance: button;
+        appearance: button;
+      }
+      .el-button {
+        display: inline-block;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        background: #fff;
+        border: 1px solid #dcdfe6;
+        color: #606266;
+        -webkit-appearance: none;
+        appearance: none;
+        text-align: center;
+        box-sizing: border-box;
+        outline: 0;
+        margin: 0;
+        transition: 0.1s;
+        font-weight: 500;
+        padding: 12px 20px;
+        font-size: 14px;
+        border-radius: 4px;
+        font-family: inherit;
+        touch-action: manipulation;
+      }
+      .el-button--primary {
+        color: #fff;
+        background-color: #409eff;
+        border-color: #409eff;
+      }
+      .el-button--primary:hover {
+        background-color: #66b1ff;
+        border-color: #66b1ff;
+      }
+      .shot {
+        width: 150px;
+        margin: 60px 50px 10px;
+        font-size: 20px;
+      }
+      /* 电脑端大图（.pass-icon）挂到「申请状态」格子里，由 min-width:1025 显示 */
+      .pass-icon {
+        display: none;
+      }
+      @media (min-width: 1025px) {
+        .status-stamp-cell {
+          position: relative;
+          padding-right: 214px;
+          min-height: 100px;
+          vertical-align: middle;
+        }
+        .status-stamp-cell .pass-icon {
+          display: block;
+          position: absolute;
+          right: 4px;
+          top: 50%;
+          bottom: auto;
+          left: auto;
+          -webkit-transform: translateY(-50%);
+          transform: translateY(-50%);
+          width: 201px;
+          max-width: 201px;
+          height: auto;
+          object-fit: contain;
+          pointer-events: none;
+          z-index: 2;
+        }
+      }
+      .pass-icon-mobile {
+        display: none;
+      }
+      .parser-rules {
+        margin: 30px 0 30px;
+        padding: 12px 14px;
+        border: 1px dashed #d9d9d9;
+        border-radius: 8px;
+        background: #fcfcfc;
+      }
+      .parser-rules-title {
+        margin: 0 0 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #303133;
+      }
+      .parser-rules-list {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #606266;
+      }
+      @media (max-width: 768px) {
+        .page-body-inner {
+          margin: 0;
+          padding: 16px 14px 24px;
+        }
+        .shot {
+          display: block;
+          width: 100%;
+          max-width: 160px;
+          margin: 0 0 12px;
+          font-size: 18px;
+        }
+        .tt {
+          margin: 14px 0 12px;
+          font-size: 20px;
+        }
+        .table-content-result {
+          padding: 0;
+        }
+        .template-parser {
+          margin: 8px 0 14px;
+          padding: 10px;
+        }
+        .template-parser-title {
+          font-size: 15px;
+        }
+        .template-textarea {
+          min-height: 120px;
+          font-size: 13px;
+        }
+        .template-actions {
+          flex-wrap: wrap;
+        }
+        .template-status {
+          width: 100%;
+        }
+        .parser-rules {
+          margin: 30px 0 14px;
+          padding: 10px 12px;
+        }
+        .parser-rules-list {
+          font-size: 12px;
+          line-height: 1.6;
+        }
+        .table-content-result table {
+          width: 100%;
+        }
+        .table-content-result table td {
+          font-size: 14px;
+          padding: 8px 4px;
+        }
+        .text-td {
+          width: 92px;
+          min-width: 92px;
+          white-space: normal;
+        }
+        .input-td-r > input:not(.quota-input):not(.pre-review-input),
+        .quota-td .quota-pair .quota-input,
+        .proc-status-input {
+          font-size: 14px;
+        }
+        .tr-pre-review .input-td-r .pre-review-input {
+          font-size: 14px;
+        }
+        .input-td-r.quota-td,
+        .quota-td {
+          line-height: 1.5;
+          padding: 4px 2px 4px 0 !important;
+        }
+        .quota-td .quota-pair {
+          -webkit-transform: translateX(-1px);
+          -ms-transform: translateX(-1px);
+          transform: translateX(-1px);
+        }
+        .pre-review-cell {
+          position: relative;
+          padding: 8px 188px 8px 4px !important;
+          min-height: 120px;
+          vertical-align: middle;
+        }
+        .tr-pre-review .text-td.pre-review-label {
+          vertical-align: middle;
+          text-align: center;
+        }
+        .tr-pre-review .input-td-r.pre-review-cell .pre-review-input {
+          position: absolute;
+          left: 4px;
+          right: 4px;
+          top: 50%;
+          width: auto;
+          min-width: 0;
+          max-width: none;
+          margin: 0;
+          padding: 4px 2px;
+          -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+          -webkit-transform: translateY(-50%);
+          -ms-transform: translateY(-50%);
+          transform: translateY(-50%);
+          text-align: center;
+          z-index: 1;
+        }
+        .pass-icon {
+          display: none;
+        }
+        .pass-icon-mobile {
+          display: block;
+          position: absolute;
+          right: 2px;
+          top: 50%;
+          width: 180px;
+          max-width: none;
+          height: auto;
+          margin-top: 0;
+          -webkit-transform: translate3d(0, -50%, 0);
+          transform: translate3d(0, -50%, 0);
+          object-fit: contain;
+          pointer-events: none;
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+        }
+      }
+      /* 平板/窄屏：章只能放在格子里，避免大图 absolute 左偏移溢出像“裂开” */
+      @media (max-width: 1024px) {
+        .pre-review-cell {
+          position: relative;
+          padding: 8px 188px 8px 4px !important;
+          min-height: 120px;
+          vertical-align: middle;
+        }
+        .tr-pre-review .text-td.pre-review-label {
+          vertical-align: middle;
+          text-align: center;
+        }
+        .tr-pre-review .input-td-r.pre-review-cell .pre-review-input {
+          position: absolute;
+          left: 4px;
+          right: 4px;
+          top: 50%;
+          width: auto;
+          min-width: 0;
+          max-width: none;
+          margin: 0;
+          padding: 4px 2px;
+          -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+          -webkit-transform: translateY(-50%);
+          -ms-transform: translateY(-50%);
+          transform: translateY(-50%);
+          text-align: center;
+          z-index: 1;
+        }
+        .pass-icon {
+          display: none !important;
+        }
+        .pass-icon-mobile {
+          display: block;
+          position: absolute;
+          right: 2px;
+          top: 208%;
+          width: 180px;
+          max-width: none;
+          height: auto;
+          -webkit-transform: translate3d(0, -50%, 0);
+          transform: translate3d(0, -50%, 0);
+          object-fit: contain;
+        }
+      }
+      /* 极窄屏略缩小章，避免编号输入区被压没 */
+      @media (max-width: 400px) {
+        .pre-review-cell {
+          padding: 6px 158px 6px 4px !important;
+          min-height: 108px;
+        }
+        .tr-pre-review .input-td-r.pre-review-cell .pre-review-input {
+          right: 4px;
+        }
+        .pass-icon-mobile {
+          width: 150px;
+        }
+        .quota-td .quota-pair .quota-td--name {
+          width: 60%;
+        }
+        .quota-td .quota-pair .quota-td--val {
+          width: 40%;
+        }
+      }
+      /* ===== 名额查询模块 ===== */
+      .quota-query-box {
+        margin: 24px 0 0;
+        border: 1px solid #e3e3e3;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .quota-query-header {
+        background: #f6f6f6;
+        border-bottom: 1px solid #e3e3e3;
+        padding: 10px 18px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #666;
+        letter-spacing: 1px;
+      }
+      /* .quota-query-header::before {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 14px;
+        background: #3c85f3;
+        border-radius: 2px;
+        margin-right: 8px;
+        vertical-align: middle;
+        position: relative;
+        top: -1px;
+      } */
+      .quota-query-table {
+        width: 100%;
+        border-collapse: collapse;
+        border-spacing: 0;
+        table-layout: fixed;
+      }
+      .quota-query-table td {
+        border: 1px solid #e3e3e3;
+        padding: 8px 10px;
+        font-size: 15px;
+        color: #000;
+        vertical-align: middle;
+      }
+      .quota-query-table .qq-label {
+        width: 90px;
+        min-width: 80px;
+        text-align: center;
+        background: #fafafa;
+        white-space: nowrap;
+        font-size: 15px;
+      }
+      .quota-query-table .qq-value {
+        text-align: center;
+      }
+      .qq-input {
+        display: block;
+        margin: 0 auto;
+        width: auto;
+        min-width: 4ch;
+        max-width: 100%;
+        font: inherit;
+        font-size: 15px;
+        color: #000;
+        text-align: center;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 2px 4px;
+      }
+      .qq-empty {
+        width: 90px;
+        min-width: 80px;
+        background: #fafafa;
+      }
+      .qq-stats {
+        text-align: center;
+        font-size: 15px;
+        color: #333;
+        padding: 10px 8px;
+      }
+      .qq-stat-input {
+        display: inline-block;
+        width: 3em;
+        min-width: 2ch;
+        font: inherit;
+        font-size: 15px;
+        color: #333;
+        text-align: left;
+        background: transparent;
+        border: none;
+        /* border-bottom: 1px solid #bbb; */
+        outline: none;
+        padding: 1px 2px;
+        margin: 0 1px;
+      }
+      .qq-stat-input--left {
+        color: #3c85f3;
+        border-bottom-color: #3c85f3;
+        font-weight: 600;
+      }
+      .qq-btn-cell {
+        width: 90px;
+        text-align: center;
+        vertical-align: middle;
+        padding: 6px 10px;
+        border: 1px solid #e3e3e3;
+      }
+      .qq-btn {
+        display: inline-block;
+        height: 34px;
+        line-height: 34px;
+        background: #3c85f3;
+        color: #fff;
+        font-size: 14px;
+        font-family: inherit;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        padding: 0 18px;
+        text-align: center;
+        outline: none;
+        transition: background 0.15s;
+        white-space: nowrap;
+      }
+      .qq-btn:hover {
+        background: #2a73e8;
+      }
+      @media (max-width: 768px) {
+        .quota-query-box {
+          margin: 8px 0 0;
+        }
+        .quota-query-header {
+          padding: 8px 12px;
+          font-size: 14px;
+        }
+        .quota-query-table td {
+          font-size: 13px;
+          padding: 6px 4px;
+        }
+        .quota-query-table .qq-label {
+          width: 72px;
+          min-width: 64px;
+          font-size: 13px;
+        }
+        .qq-input {
+          font-size: 13px;
+        }
+        .qq-stats {
+          font-size: 13px;
+        }
+        .qq-stat-input {
+          font-size: 13px;
+          width: 2.6em;
+        }
+        .qq-btn-cell {
+          width: 70px;
+          padding: 4px 6px;
+        }
+        .qq-btn {
+          height: 30px;
+          line-height: 30px;
+          font-size: 13px;
+          padding: 0 12px;
+        }
+      }
+      /* ===== /名额查询模块 ===== */
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-banner">
+        <img
+          src="https://smallprogram.sunlands.com/fe-jietu/siwei/dist/img/banner.8e990751.png"
+          alt=""
+        />
+        <div class="site-banner-title" id="bannerTitle">
+          成人学历内部服务平台
+        </div>
+      </div>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="#">院校信息</a></li>
+          <li><a href="#">专业计划</a></li>
+          <li><a href="#">考试安排</a></li>
+          <li><a href="#" class="active">报考审核</a></li>
+          <li><a href="#">成绩查询</a></li>
+          <li><a href="#">帮助中心</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="page-body-inner">
+      <!-- ===== 名额查询模块 ===== -->
+      <div class="quota-query-box">
+        <div class="quota-query-header">注册名额查询</div>
+        <table class="quota-query-table">
+          <tbody>
+            <tr>
+              <td class="qq-label">地区</td>
+              <td class="qq-value">
+                <input type="text" name="qqRegion" class="qq-input" value="" autocomplete="off" />
+              </td>
+              <td class="qq-label">时间</td>
+              <td class="qq-value">
+                <input type="text" name="qqTime" class="qq-input" value="" autocomplete="off" />
+              </td>
+              <td class="qq-btn-cell">
+                <button type="button" class="qq-btn">查询</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="qq-label">报考学校</td>
+              <td class="qq-value">
+                <input type="text" name="qqSchool" class="qq-input" value="" autocomplete="off" />
+              </td>
+              <td class="qq-label">专业</td>
+              <td class="qq-value">
+                <input type="text" name="qqMajor" class="qq-input" value="" autocomplete="off" />
+              </td>
+              <td class="qq-btn-cell"></td>
+            </tr>
+            <tr>
+              <td class="qq-empty">&nbsp;</td>
+              <td colspan="3" class="qq-stats">
+                总名额：<input type="text" name="qqTotal" class="qq-stat-input" value="100" inputmode="numeric" />
+                &nbsp;&nbsp;
+                已申请名额：<input type="text" name="qqUsed" class="qq-stat-input" value="95" inputmode="numeric" />
+                &nbsp;&nbsp;
+                剩余名额：<input type="text" name="qqLeft" class="qq-stat-input qq-stat-input--left" value="5" inputmode="numeric" />
+              </td>
+              <td class="qq-btn-cell"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- ===== /名额查询模块 ===== -->
+      <div data-v-3479a910="" class="tt">考生服务平台|成人学历报考审核</div>
+      <div data-v-3479a910="" class="table-content-result">
+        <table data-v-3479a910="">
+          <tr>
+            <td class="text-td">姓名</td>
+            <td class="input-td-r">
+              <input type="text" name="name" value="" autocomplete="name" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">手机号</td>
+            <td class="input-td-r">
+              <input
+                type="tel"
+                name="mobile"
+                value=""
+                inputmode="numeric"
+                autocomplete="tel"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">证件类型</td>
+            <td class="input-td-r">
+              <input type="text" name="idType" value="居民身份证" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">证件号码</td>
+            <td class="input-td-r">
+              <input type="text" name="idNumber" value="" autocomplete="off" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">提升方式</td>
+            <td class="input-td-r">
+              <input type="text" name="upgradeMethod" value="" autocomplete="off" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">报考地区</td>
+            <td class="input-td-r">
+              <input type="text" name="region" value="" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">一志愿目标院校</td>
+            <td class="input-td-r">
+              <input type="text" name="school" value="" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">一志愿报考专业</td>
+            <td class="input-td-r">
+              <input type="text" name="major" value="" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">学习方式</td>
+            <td class="input-td-r">
+              <input type="text" name="learningMethods" value="" />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">专业院校名额</td>
+            <td class="input-td-r quota-td">
+              <div class="quota-pair">
+                <span class="quota-td--cell quota-td--name"
+                  ><input
+                    type="text"
+                    class="quota-input"
+                    name="quotaLabelTotal"
+                    value="总名额："
+                    autocomplete="off"
+                /></span>
+                <span class="quota-td--cell quota-td--val"
+                  ><input
+                    type="text"
+                    class="quota-input"
+                    name="quotaTotal"
+                    inputmode="numeric"
+                    value="xx"
+                /></span>
+              </div>
+              <div class="quota-pair">
+                <span class="quota-td--cell quota-td--name"
+                  ><input
+                    type="text"
+                    class="quota-input"
+                    name="quotaLabelUsed"
+                    value="已申请名额："
+                    autocomplete="off"
+                /></span>
+                <span class="quota-td--cell quota-td--val"
+                  ><input
+                    type="text"
+                    class="quota-input"
+                    name="quotaUsed"
+                    inputmode="numeric"
+                    value="xx"
+                /></span>
+              </div>
+              <div class="quota-pair">
+                <span class="quota-td--cell quota-td--name"
+                  ><input
+                    type="text"
+                    class="quota-input"
+                    name="quotaLabelLeft"
+                    value="剩余名额："
+                    autocomplete="off"
+                /></span>
+                <span class="quota-td--cell quota-td--val"
+                  ><input
+                    type="text"
+                    class="quota-input"
+                    name="quotaLeft"
+                    inputmode="numeric"
+                    value="xx"
+                /></span>
+              </div>
+            </td>
+          </tr>
+          <tr class="tr-pre-review">
+            <td class="text-td pre-review-label">初审编号</td>
+            <td class="input-td-r pre-review-cell">
+              <input
+                class="pre-review-input"
+                type="text"
+                name="preReviewNo"
+                value="XSC202636827754"
+              />
+              <img
+                data-v-3479a910=""
+                src="pass.png"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://smallprogram.sunlands.com/fe-jietu/siwei/dist/img/pass.e2227304.png';
+                "
+                alt="审核通过"
+                class="pass-icon-mobile"
+                width="180"
+                height="138"
+                decoding="async"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">申请状态</td>
+            <td class="input-td-r proc-td proc-td--status status-stamp-cell">
+              <div class="proc-status-row">
+                <input
+                  type="text"
+                  class="proc-status-input"
+                  name="applicationStatus1"
+                  value="系统预审核通过"
+                />
+              </div>
+              <div class="proc-status-row">
+                <input
+                  type="text"
+                  class="proc-status-input"
+                  name="applicationStatus2"
+                  value="志愿院校/专业报考资格核验通过"
+                />
+              </div>
+              <img
+                data-v-3479a910=""
+                src="pass.png"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://smallprogram.sunlands.com/fe-jietu/siwei/dist/img/pass.e2227304.png';
+                "
+                alt="审核通过"
+                class="pass-icon"
+                width="201"
+                height="155"
+                decoding="async"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td class="text-td">截止时间</td>
+            <td class="input-td-r">
+              <input type="text" name="deadline" value="" />
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="template-parser">
+        <div class="template-parser-title">模板粘贴区（支持自动识别填充）</div>
+        <textarea
+          id="templateInput"
+          class="template-textarea"
+          placeholder="请粘贴"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          inputmode="text"
+        ></textarea>
+        <div class="template-actions">
+          <button
+            type="button"
+            class="el-button el-button--primary"
+            id="parseTemplateBtn"
+          >
+            识别并填充
+          </button>
+          <button type="button" class="el-button" id="clearTemplateBtn">
+            清空映射字段
+          </button>
+          <span id="templateStatus" class="template-status"
+            >等待粘贴模板内容</span
+          >
+        </div>
+      </div>
+      <div class="template-parser" style="margin-top: 16px">
+        <div class="template-parser-title">Banner 标题修改</div>
+        <input
+          type="text"
+          id="bannerTitleInput"
+          value="成人学历内部服务平台"
+          style="
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #dcdfe6;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            color: #303133;
+          "
+        />
+      </div>
+      <section class="parser-rules">
+        <p class="parser-rules-title">识别规则说明</p>
+        <ol class="parser-rules-list">
+          <li>
+            建议一行一个字段，例如：<code>1、姓名：张三</code> 或
+            <code>姓名: 张三</code>。
+          </li>
+          <li>支持中文冒号和英文冒号，字段前可带序号。</li>
+          <li>
+            字段映射：表格 <code>姓名</code> ⇐ 模板可写 <code>姓名</code>。
+          </li>
+          <li>
+            字段映射：表格 <code>手机号</code> ⇐ 模板可写
+            <code>手机号</code>、<code>手机号码</code>、<code>电话</code>。
+          </li>
+          <li>
+            字段映射：表格 <code>证件号码</code> ⇐ 模板可写
+            <code>身份证号</code
+            >、<code>身份证号码</code>、<code>身份证</code>、<code>证件号码</code>、<code>证件号</code>。
+          </li>
+          <li>
+            字段映射：表格 <code>报考地区</code> ⇐ 模板可写
+            <code>报考地区</code>。
+          </li>
+          <li>
+            字段映射：表格 <code>学习方式</code> ⇐ 模板可写
+            <code>学习方式</code>、<code>学习形式</code>。
+          </li>
+          <li>
+            字段映射：表格 <code>一志愿报考专业</code> ⇐ 模板可写
+            <code>报考专业</code>、<code>一志愿报考专业</code>。
+          </li>
+          <li>
+            字段映射：表格 <code>一志愿目标院校</code> ⇐ 模板可写
+            <code>目标院校</code
+            >、<code>一志愿目标院校</code>、<code>报考院校</code>。
+          </li>
+          <li>
+            字段映射：表格 <code>提升方式</code> ⇐ 模板可写
+            <code>提升方式</code>、<code>升学方式</code>、<code>提升途径</code>。
+          </li>
+          <li>
+            字段映射：名额查询 <code>地区</code> ⇐ 模板可写
+            <code>地区</code>、<code>报名地区</code>、<code>所在地区</code>。
+          </li>
+          <li>
+            字段映射：名额查询 <code>时间</code> ⇐ 模板可写
+            <code>时间</code>、<code>报名时间</code>、<code>考试时间</code>。
+          </li>
+          <li>
+            字段映射：名额查询 <code>报考学校</code> ⇐ 模板可写
+            <code>报考学校</code>、<code>学校</code>。
+          </li>
+          <li>
+            字段映射：名额查询 <code>专业</code> ⇐ 模板可写
+            <code>专业</code>、<code>报名专业</code>。
+          </li>
+          <li>
+            字段映射：名额查询 <code>总名额</code>/<code>已申请名额</code>/<code>剩余名额</code> ⇐ 模板可写对应字段名。
+          </li>
+          <li>
+            字段映射：表格 <code>截止时间</code> ⇐ 模板可写
+            <code>截止时间</code
+            >、<code>截止日期</code>、<code>报名截止时间</code>。
+          </li>
+          <li>
+            <code>截止时间</code>
+            规则：模板有值时优先使用模板值；模板没有该字段时，自动填写“当前日期次日
+            <code>24:00:00</code>”。
+          </li>
+          <li>同一字段出现多次时以后面的值为准；未匹配字段会在提示中显示。</li>
+          <li><code>textarea</code> 为空时，会自动清空可映射字段。</li>
+        </ol>
+      </section>
+    </div>
+    <script>
+      (function () {
+        var templateInput = document.getElementById("templateInput");
+        var parseBtn = document.getElementById("parseTemplateBtn");
+        var clearBtn = document.getElementById("clearTemplateBtn");
+        var statusEl = document.getElementById("templateStatus");
+        var inputTimer = null;
+        var pasteTimerIds = [];
+
+        var fieldAliasMap = {
+          name: ["姓名"],
+          mobile: ["手机号", "手机号码", "电话"],
+          idNumber: ["身份证号", "身份证号码", "身份证", "证件号码", "证件号"],
+          region: ["报考地区"],
+          learningMethods: ["学习方式", "学习形式"],
+          major: ["报考专业", "一志愿报考专业"],
+          school: ["目标院校", "一志愿目标院校", "报考院校"],
+          upgradeMethod: ["提升方式", "升学方式", "提升途径"],
+          deadline: ["截止时间", "截止日期", "报名截止时间"],
+          qqRegion: ["地区", "报名地区", "所在地区"],
+          qqTime: ["时间", "报名时间", "考试时间"],
+          qqSchool: ["报考学校", "学校"],
+          qqMajor: ["专业", "报名专业"],
+          qqTotal: ["总名额"],
+          qqUsed: ["已申请名额", "已用名额"],
+          qqLeft: ["剩余名额"],
+        };
+
+        function objectKeys(obj) {
+          if (Object.keys) {
+            return Object.keys(obj);
+          }
+          var k = [];
+          for (var p in obj) {
+            if (Object.prototype.hasOwnProperty.call(obj, p)) {
+              k.push(p);
+            }
+          }
+          return k;
+        }
+        var targetFieldNames = objectKeys(fieldAliasMap);
+
+        function strTrim(s) {
+          s = s == null ? "" : String(s);
+          if (s.trim) {
+            return s.trim();
+          }
+          return s.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
+        }
+
+        function listJoin(list, sep) {
+          if (!list || !list.length) {
+            return "";
+          }
+          sep = sep || "、";
+          if (list.join) {
+            return list.join(sep);
+          }
+          var out = String(list[0]);
+          for (var u = 1; u < list.length; u++) {
+            out += sep + String(list[u]);
+          }
+          return out;
+        }
+
+        function setStatus(text, warning) {
+          if (!statusEl) {
+            return;
+          }
+          try {
+            statusEl.textContent = String(text);
+            if (statusEl.classList) {
+              if (warning) {
+                statusEl.classList.add("template-status--warn");
+              } else {
+                statusEl.classList.remove("template-status--warn");
+              }
+            } else {
+              var cn = " " + (statusEl.className || "") + " ";
+              var w = "template-status--warn";
+              if (warning) {
+                if (cn.indexOf(" " + w + " ") < 0) {
+                  statusEl.className = strTrim(
+                    (statusEl.className || "") + " " + w,
+                  );
+                }
+              } else {
+                statusEl.className = strTrim(
+                  cn.replace(" " + w + " ", " ").replace(" " + w, ""),
+                );
+              }
+            }
+          } catch (e0) {}
+        }
+
+        function getInputByName(name) {
+          var e = null;
+          if (document.querySelector) {
+            try {
+              e = document.querySelector('input[name="' + name + '"]');
+            } catch (e1) {}
+          }
+          if (e) {
+            return e;
+          }
+          if (document.getElementsByName) {
+            var nl = document.getElementsByName(name);
+            if (nl && nl.length) {
+              return nl[0];
+            }
+          }
+          return null;
+        }
+
+        function applyDefaultDeadline() {
+          var deadlineEl = getInputByName("deadline");
+          if (deadlineEl) {
+            deadlineEl.value = getNextDayDeadline(new Date());
+          }
+        }
+
+        function clearMappedFields() {
+          for (var i = 0; i < targetFieldNames.length; i++) {
+            var fieldName = targetFieldNames[i];
+            if (fieldName === "deadline") {
+              continue;
+            }
+            var el = getInputByName(fieldName);
+            if (el) {
+              el.value = "";
+            }
+          }
+          applyDefaultDeadline();
+          setStatus("已清空可映射字段", false);
+        }
+
+        function normalizeLabel(lab) {
+          return strTrim(
+            strTrim(String(lab || ""))
+              .replace(/\s+/g, "")
+              .replace(/[：:]/g, ""),
+          );
+        }
+
+        function normalizeValue(val) {
+          return strTrim(
+            strTrim(String(val || "")).replace(/\s*【.*?】\s*/g, " "),
+          );
+        }
+
+        function pad2(n) {
+          n = Number(n) || 0;
+          return n < 10 ? "0" + n : String(n);
+        }
+
+        function formatDate(d0) {
+          var d = new Date(d0);
+          if (isNaN(d.getTime())) {
+            d = new Date();
+          }
+          return (
+            d.getFullYear() +
+            "-" +
+            pad2(d.getMonth() + 1) +
+            "-" +
+            pad2(d.getDate())
+          );
+        }
+
+        function getNextDayDeadline(base) {
+          var t = new Date(base);
+          t.setDate(t.getDate() + 1);
+          return formatDate(t) + " 24:00:00";
+        }
+
+        function getFieldByLabel(lb) {
+          var norm = normalizeLabel(lb);
+          var fkeys = objectKeys(fieldAliasMap);
+          for (var a = 0; a < fkeys.length; a++) {
+            var key = fkeys[a];
+            var al = fieldAliasMap[key];
+            for (var b = 0; al && b < al.length; b++) {
+              if (normalizeLabel(al[b]) === norm) {
+                return key;
+              }
+            }
+          }
+          return null;
+        }
+
+        function parseTemplateText(t0) {
+          var result = {};
+          var unknowns = [];
+          var lines = String(t0 || "").split(/\r?\n/);
+          for (var li = 0; li < lines.length; li++) {
+            var cleaned = strTrim(lines[li] || "");
+            if (!cleaned) {
+              continue;
+            }
+            var m =
+              cleaned.match(
+                /^\s*\d+\s*[、.．]?\s*([^：:]+)\s*[：:]\s*(.+)\s*$/,
+              ) || cleaned.match(/^\s*([^：:]+)\s*[：:]\s*(.+)\s*$/);
+            if (!m) {
+              continue;
+            }
+            var lb0 = strTrim(m[1]);
+            var v0 = normalizeValue(m[2]);
+            if (!v0) {
+              continue;
+            }
+            var fk = getFieldByLabel(lb0);
+            if (!fk) {
+              unknowns.push(lb0);
+            } else {
+              result[fk] = v0;
+            }
+          }
+          return { values: result, unknownLabels: unknowns };
+        }
+
+        function applyParsedValues(parsed) {
+          var values = parsed.values || {};
+          if (!values.deadline) {
+            values.deadline = getNextDayDeadline(new Date());
+          }
+          var nams = objectKeys(values);
+          var n = 0;
+          for (var q = 0; q < nams.length; q++) {
+            var key = nams[q];
+            var inp = getInputByName(key);
+            if (!inp) {
+              continue;
+            }
+            inp.value = values[key];
+            n++;
+          }
+          if (!n) {
+            setStatus("未识别到可填充字段，请检查模板格式", true);
+            return;
+          }
+          if (parsed.unknownLabels && parsed.unknownLabels.length) {
+            setStatus(
+              "已填充 " +
+                n +
+                " 项；未匹配字段：" +
+                listJoin(parsed.unknownLabels, "、"),
+              true,
+            );
+            return;
+          }
+          setStatus("识别成功，已填充 " + n + " 项", false);
+        }
+
+        function clearPasteTimers() {
+          for (var t = 0; t < pasteTimerIds.length; t++) {
+            clearTimeout(pasteTimerIds[t]);
+          }
+          pasteTimerIds = [];
+        }
+
+        var raf =
+          window.requestAnimationFrame ||
+          window.webkitRequestAnimationFrame ||
+          null;
+        function scheduleAfterPaste() {
+          clearPasteTimers();
+          if (raf) {
+            raf(function () {
+              if (raf) {
+                raf(safeRun);
+              } else {
+                safeRun();
+              }
+            });
+          } else {
+            setTimeout(safeRun, 0);
+          }
+          var delays = [0, 30, 80, 150, 300, 600, 1200];
+          for (var p = 0; p < delays.length; p++) {
+            (function (ms) {
+              pasteTimerIds.push(
+                setTimeout(function () {
+                  safeRun();
+                }, ms),
+              );
+            })(delays[p]);
+          }
+        }
+
+        function runCore() {
+          if (!templateInput) {
+            return;
+          }
+          var raw = templateInput.value;
+          if (!strTrim(String(raw || ""))) {
+            clearMappedFields();
+            setStatus("模板为空，已清空可映射字段", false);
+            return;
+          }
+          var parsed0 = parseTemplateText(raw);
+          applyParsedValues(parsed0);
+        }
+
+        function safeRun() {
+          try {
+            runCore();
+          } catch (err) {
+            var m =
+              err && (err.message || err.description)
+                ? String(err.message || err.description)
+                : "异常";
+            if (m.length > 100) {
+              m = m.substring(0, 100) + "…";
+            }
+            setStatus("识别失败：" + m, true);
+          }
+        }
+
+        if (parseBtn) {
+          parseBtn.onclick = function () {
+            safeRun();
+          };
+        }
+        if (clearBtn) {
+          clearBtn.onclick = function () {
+            clearMappedFields();
+          };
+        }
+
+        if (templateInput) {
+          templateInput.oninput = function () {
+            if (inputTimer) {
+              clearTimeout(inputTimer);
+            }
+            inputTimer = setTimeout(function () {
+              safeRun();
+            }, 450);
+          };
+          templateInput.onchange = function () {
+            if (inputTimer) {
+              clearTimeout(inputTimer);
+            }
+            inputTimer = setTimeout(safeRun, 0);
+          };
+          templateInput.oncut = function () {
+            if (inputTimer) {
+              clearTimeout(inputTimer);
+            }
+            setTimeout(safeRun, 0);
+          };
+          templateInput.onpaste = function () {
+            if (inputTimer) {
+              clearTimeout(inputTimer);
+            }
+            scheduleAfterPaste();
+          };
+          if (templateInput.addEventListener) {
+            try {
+              templateInput.addEventListener(
+                "compositionend",
+                function () {
+                  if (inputTimer) {
+                    clearTimeout(inputTimer);
+                  }
+                  setTimeout(safeRun, 0);
+                },
+                false,
+              );
+            } catch (e2) {}
+            try {
+              templateInput.addEventListener(
+                "blur",
+                function () {
+                  setTimeout(safeRun, 50);
+                },
+                false,
+              );
+            } catch (e3) {}
+          }
+        }
+
+        applyDefaultDeadline();
+      })();
+    </script>
+    <script>
+      (function () {
+        var titleInput = document.getElementById("bannerTitleInput");
+        var bannerTitle = document.getElementById("bannerTitle");
+        if (titleInput && bannerTitle) {
+          titleInput.oninput = function () {
+            bannerTitle.textContent = titleInput.value || "";
+          };
+        }
+      })();
+    </script>
+  </body>
+</html>
